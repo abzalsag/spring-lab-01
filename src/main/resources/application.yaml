@@ -14,6 +14,10 @@ spring:
       enabled: true
   flyway:
     enabled: true
+  cache:
+    cache-names: books,reviews
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
 
 server:
   port: 8080
@@ -43,4 +47,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches
